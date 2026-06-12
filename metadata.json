@@ -1,0 +1,8 @@
+{
+  "name": "bansachctv2",
+  "description": "Trang landing page giới thiệu sách, tích hợp hệ thống tiếp thị liên kết (affiliate) quản lý cộng tác viên tự động và thanh toán QR chuyển khoản ngân hàng qua VietQR (VietinBank HKD BAC HAI).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

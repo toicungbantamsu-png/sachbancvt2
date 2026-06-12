@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "Affiliate": {
+      "title": "Affiliate",
+      "description": "Contributor/Collaborator profile for the book shop",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The custom referral code choosen by the affiliate"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the affiliate"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the affiliate"
+        },
+        "clicksCount": {
+          "type": "number",
+          "description": "Total clicks on affiliate referral links"
+        },
+        "signupsCount": {
+          "type": "number",
+          "description": "Total orders associated with this affiliate"
+        },
+        "commissionRate": {
+          "type": "number",
+          "description": "Commission rate (percentage)"
+        },
+        "pendingCommission": {
+          "type": "number",
+          "description": "Unpaid commission amount in VND"
+        },
+        "paidCommission": {
+          "type": "number",
+          "description": "Paid commission amount in VND"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when registered"
+        }
+      },
+      "required": ["id", "name", "phone", "clicksCount", "signupsCount", "commissionRate", "pendingCommission", "paidCommission", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A book customer purchase order",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Order code"
+        },
+        "bookId": {
+          "type": "string",
+          "description": "ID of the book purchased"
+        },
+        "bookName": {
+          "type": "string",
+          "description": "Name of the book purchased"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Customer phone number"
+        },
+        "customerAddress": {
+          "type": "string",
+          "description": "Delivery address"
+        },
+        "affiliateId": {
+          "type": "string",
+          "description": "Affiliate code that referred this order (null if direct)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Order total amount in VND"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed", "cancelled"],
+          "description": "State of the order"
+        },
+        "transferNote": {
+          "type": "string",
+          "description": "Bank transfer reference message"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Order date"
+        }
+      },
+      "required": ["id", "bookId", "bookName", "customerName", "customerPhone", "customerAddress", "affiliateId", "amount", "status", "transferNote", "createdAt"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "A book listed for sale",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Book key identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the book"
+        },
+        "author": {
+          "type": "string",
+          "description": "Author or publisher"
+        },
+        "coverImage": {
+          "type": "string",
+          "description": "URL or local asset identifier for the book art"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "VND listing price before discount"
+        },
+        "price": {
+          "type": "number",
+          "description": "VND selling price"
+        },
+        "description": {
+          "type": "string",
+          "description": "Short copy description"
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Bullet points highlighting value of the book"
+        }
+      },
+      "required": ["id", "title", "author", "coverImage", "originalPrice", "price", "description", "highlights"]
+    }
+  },
+  "firestore": {
+    "/affiliates/{affiliateId}": {
+      "schema": "Affiliate",
+      "description": "Collaborators who share book links to earn commission"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Orders made by customers"
+    },
+    "/books/{bookId}": {
+      "schema": "Book",
+      "description": "Library of books available in the shop"
+    }
+  }
+}
